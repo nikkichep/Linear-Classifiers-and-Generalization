@@ -1,0 +1,28 @@
+import numpy as np
+
+def classifier_accuracy(
+        classifier,
+        train_feature_matrix,
+        val_feature_matrix,
+        train_labels,
+        val_labels,
+        **kwargs):
+    """
+    Trains a linear classifier and computes accuracy. The classifier is
+    trained on the train data. The classifier's accuracy on the train and
+    validation data is then returned.
+    """
+
+    # Train the classifier on the training data
+    theta, theta_0 = classifier(train_feature_matrix, train_labels, **kwargs)
+
+    # Classify the training and validation data
+    train_preds = classify(train_feature_matrix, theta, theta_0)
+    val_preds = classify(val_feature_matrix, theta, theta_0)
+
+    # Compute accuracies using the provided accuracy function
+    train_accuracy = accuracy(train_preds, train_labels)
+    val_accuracy = accuracy(val_preds, val_labels)
+
+    # Return as a tuple (train_acc, val_acc)
+    return (train_accuracy, val_accuracy)
